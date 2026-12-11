@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #FCF5F4;
+    color: #240810;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  /* Lightweight static gradient canvas — avoids GPU repaint lag during scrolling */
+  .poster-canvas {
+    background-color: #FCF5F4;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(244, 207, 213, 0.42) 0%, transparent 45%),
+      radial-gradient(circle at 88% 12%, rgba(235, 192, 197, 0.35) 0%, transparent 40%);
+  }
+
+  /* Crisp, GPU-friendly frosted card without heavy full-card backdrop-filter lag */
+  .glass-blush {
+    background: rgba(255, 251, 251, 0.96);
+    border: 1px solid rgba(107, 29, 47, 0.14);
+  }
+
+  /* Compact blur reserved strictly for sticky header bar */
+  .nav-glass {
+    background: rgba(255, 250, 250, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(107, 29, 47, 0.12);
+  }
+
+  .text-brush-shadow {
+    text-shadow: 0 3px 0 rgba(244, 207, 213, 0.8), 0 10px 24px rgba(107, 29, 47, 0.16);
+  }
+}
+
+/* Smooth circular progressbar overrides */
+.CircularProgressbar .CircularProgressbar-path {
+  transition: stroke-dashoffset 0.45s ease;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF0F1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8A4AE;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6B1D2F;
+}
+
+/* Print Stylesheet for Admin Participant List */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-table-container {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    overflow: visible !important;
+  }
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 11px !important;
+  }
+  th,
+  td {
+    border: 1px solid #d1d5db !important;
+    padding: 6px 8px !important;
+  }
+}
