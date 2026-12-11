@@ -318,6 +318,23 @@ const run = async () => {
       'http://localhost:5000'
     );
 
+    const preflightProd = await request(
+      port,
+      'OPTIONS',
+      '/api/participants/register',
+      null,
+      null,
+      {
+        Origin: 'https://weserveas-onehopesforall.onrender.com',
+        'Access-Control-Request-Method': 'POST'
+      }
+    );
+    assert.strictEqual(preflightProd.status, 204);
+    assert.strictEqual(
+      preflightProd.headers['access-control-allow-origin'],
+      'https://weserveas-onehopesforall.onrender.com'
+    );
+
     // 4b. Registration & strictly NO numbering check
     const goodReg = await request(port, 'POST', '/api/participants/register', {
       fullName: 'Aarav Sharma',

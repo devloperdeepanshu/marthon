@@ -25,14 +25,16 @@ const envOrigins = (process.env.CLIENT_URL || '')
   .map(normalizeOrigin)
   .filter(Boolean);
 
-const defaultLocalOrigins = [
+const defaultAllowedOrigins = [
   'http://localhost:3000',
   'http://127.0.0.1:3000',
   'http://localhost:5000',
-  'http://127.0.0.1:5000'
+  'http://127.0.0.1:5000',
+  'https://weserveas-onehopesforall.onrender.com',
+  'https://marthon-server.onrender.com'
 ];
 
-const allowedOrigins = Array.from(new Set([...defaultLocalOrigins, ...envOrigins]));
+const allowedOrigins = Array.from(new Set([...defaultAllowedOrigins, ...envOrigins]));
 
 const isOriginAllowed = (origin, req) => {
   if (!origin) return true;
