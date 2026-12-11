@@ -50,19 +50,19 @@ const CountdownTimer = ({ targetDate, status }) => {
   ];
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center w-full">
       <span className="text-[11px] uppercase tracking-[0.22em] font-bold text-maroon-700/80 mb-3">
         Countdown to Flag-Off
       </span>
-      <div className="grid grid-cols-4 gap-3 sm:gap-5">
+      <div className="grid grid-cols-4 gap-2 sm:gap-5 w-full max-w-[336px] sm:max-w-[440px]">
         {units.map((unit) => {
           const pct = Math.min(100, Math.max(4, (unit.value / unit.max) * 100));
           return (
             <div
               key={unit.label}
-              className="bg-white/95 border border-maroon-200/80 rounded-2xl p-2.5 sm:p-3.5 w-[74px] sm:w-[96px] flex flex-col items-center shadow-maroon-sm hover:-translate-y-0.5 transition-transform"
+              className="bg-white/95 border border-maroon-200/80 rounded-2xl p-2 sm:p-3.5 w-full flex flex-col items-center shadow-maroon-sm hover:-translate-y-0.5 transition-transform"
             >
-              <div className="w-12 h-12 sm:w-14 sm:h-14">
+              <div className="w-11 h-11 sm:w-14 sm:h-14">
                 <CircularProgressbar
                   value={pct}
                   text={String(unit.value).padStart(2, '0')}

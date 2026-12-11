@@ -121,7 +121,7 @@ const LandingPage = () => {
       {/* HERO SECTION */}
       <section
         id="hero"
-        className="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 border-b border-maroon-200/60"
+        className="relative overflow-hidden pt-7 pb-12 sm:pt-14 sm:pb-24 border-b border-maroon-200/60"
       >
         {/* Optional Admin Banner Backdrop */}
         {event?.bannerImage && (
@@ -174,16 +174,16 @@ const LandingPage = () => {
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
           {/* Collaborator Logos */}
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center justify-center gap-4 sm:gap-8 mb-6"
+            transition={{ duration: 0.35 }}
+            className="flex items-center justify-center gap-2.5 sm:gap-8 mb-5 sm:mb-6"
           >
             <WeServeAsOneLogo
               name={event?.collaborators?.primaryName}
               tagline={event?.collaborators?.primaryTagline}
             />
-            <span className="font-display text-2xl sm:text-3xl font-bold text-maroon-800 select-none">
+            <span className="font-display text-xl sm:text-3xl font-bold text-maroon-800 select-none shrink-0">
               ✕
             </span>
             <HopesForAllLogo
@@ -196,11 +196,11 @@ const LandingPage = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.15, duration: 0.5 }}
-            className="flex items-center justify-center gap-3 sm:gap-5 max-w-xl mx-auto mb-3"
+            transition={{ delay: 0.1, duration: 0.35 }}
+            className="flex items-center justify-center gap-2.5 sm:gap-5 max-w-xl mx-auto mb-2.5 sm:mb-3"
           >
             <span className="h-px flex-1 bg-maroon-700/35" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] text-maroon-800">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.26em] text-maroon-800">
               {event?.collaborators?.introLabel || 'COLLABORATING TO BRING YOU'}
             </span>
             <span className="h-px flex-1 bg-maroon-700/35" />
@@ -208,16 +208,16 @@ const LandingPage = () => {
 
           {/* Main Event Title */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.55 }}
+            transition={{ delay: 0.12, duration: 0.35 }}
           >
-            <h1 className="font-display font-bold uppercase text-5xl sm:text-7xl md:text-8xl tracking-[0.06em] text-maroon-800 text-brush-shadow leading-none">
+            <h1 className="font-display font-bold uppercase text-4xl sm:text-7xl md:text-8xl tracking-[0.05em] text-maroon-800 text-brush-shadow leading-none break-words">
               {event?.eventName || 'MARATHON'}
             </h1>
             <svg
               viewBox="0 0 420 18"
-              className="w-56 sm:w-80 mx-auto mt-1.5 text-maroon-300"
+              className="w-44 sm:w-80 mx-auto mt-1.5 text-maroon-300"
               aria-hidden="true"
             >
               <path
@@ -232,29 +232,29 @@ const LandingPage = () => {
 
           {/* Handwritten Tagline */}
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-            className="mt-2 font-script text-2xl sm:text-4xl text-maroon-900 inline-flex items-center justify-center gap-2"
+            transition={{ delay: 0.16, duration: 0.35 }}
+            className="mt-2 font-script text-xl sm:text-4xl text-maroon-900 inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-2"
           >
             <span>{event?.tagline || 'Run for a Cause, Run for a Better Tomorrow'}</span>
-            <Heart className="w-5 h-5 sm:w-6 sm:h-6 text-maroon-700 fill-maroon-200 inline-block" />
+            <Heart className="w-5 h-5 sm:w-6 sm:h-6 text-maroon-700 fill-maroon-200 inline-block shrink-0" />
           </motion.p>
 
           {/* Blush Date & Time Pill matching poster */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.38, duration: 0.5 }}
-            className="mt-7 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 px-6 sm:px-10 py-3.5 rounded-full bg-blush-300/90 border border-maroon-700/20 shadow-maroon-sm"
+            transition={{ delay: 0.2, duration: 0.35 }}
+            className="mt-5 sm:mt-7 inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 px-5 sm:px-10 py-2.5 sm:py-3.5 rounded-2xl sm:rounded-full bg-blush-300/90 border border-maroon-700/20 shadow-maroon-sm"
           >
-            <div className="flex items-center gap-2.5 text-maroon-950 font-display font-bold text-xl sm:text-2xl tracking-wide">
-              <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-maroon-800" />
+            <div className="flex items-center gap-2 text-maroon-950 font-display font-bold text-lg sm:text-2xl tracking-wide">
+              <Calendar className="w-4 h-4 sm:w-6 sm:h-6 text-maroon-800" />
               <span>{event?.displayDate || '20 DEC'}</span>
             </div>
-            <span className="w-px h-6 bg-maroon-700/35" />
-            <div className="flex items-center gap-2.5 text-maroon-950 font-display font-bold text-xl sm:text-2xl tracking-wide">
-              <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-maroon-800" />
+            <span className="w-px h-5 sm:h-6 bg-maroon-700/35" />
+            <div className="flex items-center gap-2 text-maroon-950 font-display font-bold text-lg sm:text-2xl tracking-wide">
+              <Clock className="w-4 h-4 sm:w-6 sm:h-6 text-maroon-800" />
               <span>{event?.displayTime || '5:30 AM'}</span>
             </div>
           </motion.div>
@@ -263,45 +263,43 @@ const LandingPage = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.45, duration: 0.5 }}
-            className="mt-5 flex items-center justify-center gap-2 text-sm sm:text-lg font-semibold text-maroon-900"
+            transition={{ delay: 0.24, duration: 0.35 }}
+            className="mt-4 sm:mt-5 flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-lg font-semibold text-maroon-900 px-2"
           >
-            <MapPin className="w-5 h-5 text-maroon-700 shrink-0" />
+            <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-maroon-700 shrink-0" />
             <span>{event?.venue || 'Starting Point: HaU GT No. 4 → Mahavir Stadium'}</span>
           </motion.div>
 
           {/* Live Countdown Timer */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.52, duration: 0.5 }}
-            className="mt-8"
+            transition={{ delay: 0.28, duration: 0.35 }}
+            className="mt-6 sm:mt-8"
           >
             <CountdownTimer targetDate={event?.eventDate} status={event?.status} />
           </motion.div>
 
           {/* CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.5 }}
-            className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4"
+            transition={{ delay: 0.32, duration: 0.35 }}
+            className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
           >
-            <motion.button
-              whileHover={{ scale: 1.03, y: -2 }}
-              whileTap={{ scale: 0.98 }}
+            <button
               type="button"
               onClick={scrollToRegister}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full bg-maroon-700 hover:bg-maroon-800 text-white font-bold text-base sm:text-lg shadow-maroon-md transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 sm:px-9 sm:py-4 rounded-full bg-maroon-700 hover:bg-maroon-800 active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-maroon-md transition-all"
             >
               <span>Register Now</span>
               <ArrowRight className="w-5 h-5" />
-            </motion.button>
+            </button>
 
             <button
               type="button"
               onClick={() => setPosterOpen(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/85 hover:bg-white border border-maroon-300 text-maroon-800 font-semibold text-sm sm:text-base shadow-sm transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 sm:py-4 rounded-full bg-white/95 hover:bg-white border border-maroon-300 text-maroon-800 font-semibold text-sm sm:text-base shadow-sm transition-colors"
             >
               <ImageIcon className="w-4 h-4 text-maroon-700" />
               <span>View Official Poster</span>

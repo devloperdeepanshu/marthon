@@ -113,19 +113,19 @@ const PublicLayout = ({ children }) => {
             </button>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <Link
               to="/register"
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-maroon-700 hover:bg-maroon-800 text-white text-sm font-bold shadow-maroon-sm transition-all hover:shadow-maroon-md"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full bg-maroon-700 hover:bg-maroon-800 text-white text-xs sm:text-sm font-bold shadow-maroon-sm transition-all"
             >
-              Register Now
+              Register
             </Link>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              className="md:hidden p-2 rounded-xl border border-maroon-200 bg-white/80 text-maroon-800"
+              className="md:hidden p-2 rounded-xl border border-maroon-200 bg-white/90 text-maroon-800"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -197,7 +197,7 @@ const PublicLayout = ({ children }) => {
       <main className="flex-1">{children}</main>
 
       {/* Footer inspired by the bottom banner of the poster */}
-      <footer className="relative bg-maroon-900 text-blush-100 overflow-hidden pt-14 pb-8">
+      <footer className="relative bg-maroon-900 text-blush-100 overflow-hidden pt-12 pb-20 sm:pb-8">
         <SkylineSilhouette className="absolute bottom-0 inset-x-0 w-full h-36 text-maroon-950/55 pointer-events-none" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

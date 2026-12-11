@@ -23,19 +23,20 @@ import { useToast } from '../../hooks/useToast';
 import { SkeletonBlock } from '../../components/LoadingSkeleton';
 
 const StatCard = ({ title, value, subtitle, icon: Icon, accent = 'bg-maroon-700 text-white' }) => (
-  <motion.div
-    whileHover={{ y: -3 }}
-    className="bg-white rounded-2xl p-5 border border-maroon-200/80 shadow-maroon-sm flex items-start justify-between gap-3"
-  >
-    <div>
-      <p className="text-xs font-semibold uppercase tracking-wider text-maroon-500">{title}</p>
-      <p className="font-display text-3xl font-bold text-maroon-950 mt-1.5 tabular-nums">{value}</p>
-      {subtitle && <p className="text-xs text-maroon-600/80 mt-1">{subtitle}</p>}
+  <div className="bg-white rounded-2xl p-3.5 sm:p-5 border border-maroon-200/80 shadow-maroon-sm flex items-start justify-between gap-2 sm:gap-3">
+    <div className="min-w-0">
+      <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-maroon-500 truncate">
+        {title}
+      </p>
+      <p className="font-display text-2xl sm:text-3xl font-bold text-maroon-950 mt-1 sm:mt-1.5 tabular-nums">
+        {value}
+      </p>
+      {subtitle && <p className="text-[11px] sm:text-xs text-maroon-600/80 mt-0.5 sm:mt-1 truncate">{subtitle}</p>}
     </div>
-    <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${accent}`}>
-      <Icon className="w-5 h-5" />
+    <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 ${accent}`}>
+      <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
     </div>
-  </motion.div>
+  </div>
 );
 
 const AdminDashboardPage = () => {
@@ -105,7 +106,7 @@ const AdminDashboardPage = () => {
       ) : stats ? (
         <div className="space-y-6">
           {/* Primary Participant Stat Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
             <StatCard
               title="Total Registrations"
               value={stats.totalRegistrations.toLocaleString()}

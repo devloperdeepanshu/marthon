@@ -230,7 +230,7 @@ const RegistrationForm = ({ event, onSuccess }) => {
   }
 
   const inputBaseClass = (fieldName) =>
-    `w-full rounded-xl border px-4 py-3 text-sm text-maroon-950 bg-white/90 placeholder:text-maroon-400/80 transition-all focus:outline-none focus:ring-2 ${
+    `w-full rounded-xl border px-3.5 sm:px-4 py-3 text-base sm:text-sm text-maroon-950 bg-white placeholder:text-maroon-400/80 transition-colors focus:outline-none focus:ring-2 ${
       errors[fieldName]
         ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
         : 'border-maroon-200 focus:border-maroon-600 focus:ring-maroon-200/70'
@@ -263,7 +263,7 @@ const RegistrationForm = ({ event, onSuccess }) => {
         transition={{ duration: 0.45 }}
         onSubmit={handleSubmit}
         noValidate
-        className="glass-blush rounded-3xl p-5 sm:p-8 lg:p-10 shadow-maroon-md border border-maroon-200/80 max-w-4xl mx-auto"
+        className="glass-blush rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 shadow-maroon-md border border-maroon-200/80 max-w-4xl mx-auto"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 mb-6 border-b border-maroon-200/70">
           <div>
@@ -341,7 +341,7 @@ const RegistrationForm = ({ event, onSuccess }) => {
           {/* Gender */}
           <div>
             {renderLabel('gender', 'Gender', true)}
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
               {['Male', 'Female', 'Other'].map((option) => {
                 const active = formData.gender === option;
                 return (
@@ -351,10 +351,10 @@ const RegistrationForm = ({ event, onSuccess }) => {
                     onClick={() =>
                       handleChange({ target: { name: 'gender', value: option, type: 'text' } })
                     }
-                    className={`py-3 px-3 rounded-xl border text-sm font-semibold transition-all ${
+                    className={`py-3 px-2 sm:px-3 rounded-xl border text-xs sm:text-sm font-semibold transition-all ${
                       active
                         ? 'bg-maroon-700 text-white border-maroon-700 shadow-maroon-sm'
-                        : 'bg-white/90 text-maroon-900 border-maroon-200 hover:border-maroon-400'
+                        : 'bg-white text-maroon-900 border-maroon-200 hover:border-maroon-400'
                     }`}
                   >
                     {option}

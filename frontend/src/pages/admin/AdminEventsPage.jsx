@@ -188,11 +188,11 @@ const AdminEventsPage = () => {
               Event Status & Live Configuration
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center gap-2.5 sm:gap-3">
             <select
               value={form.status}
               onChange={(e) => handleFieldChange('status', e.target.value)}
-              className="rounded-xl border border-maroon-200 bg-blush-50 px-3.5 py-2 text-sm font-bold text-maroon-900"
+              className="rounded-xl border border-maroon-200 bg-blush-50 px-3.5 py-2.5 text-sm font-bold text-maroon-900"
             >
               <option value="Upcoming">Upcoming</option>
               <option value="Registration Open">Registration Open</option>

@@ -203,33 +203,33 @@ const AdminParticipantsPage = () => {
           </div>
 
           {/* Export & Print Buttons */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2">
             <button
               type="button"
               disabled={exporting}
               onClick={() => handleExport('excel')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
             >
-              <FileSpreadsheet className="w-4 h-4" />
-              <span>Export Excel</span>
+              <FileSpreadsheet className="w-4 h-4 shrink-0" />
+              <span className="truncate">Excel</span>
             </button>
             <button
               type="button"
               disabled={exporting}
               onClick={() => handleExport('csv')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-maroon-700 hover:bg-maroon-800 text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2.5 rounded-xl bg-maroon-700 hover:bg-maroon-800 text-white text-xs font-bold transition-colors"
             >
-              <Download className="w-4 h-4" />
-              <span>Export CSV</span>
+              <Download className="w-4 h-4 shrink-0" />
+              <span className="truncate">CSV</span>
             </button>
             <button
               type="button"
               disabled={exporting}
               onClick={() => handleExport('print')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-maroon-200 bg-white hover:bg-maroon-50 text-maroon-800 text-xs font-bold transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2.5 rounded-xl border border-maroon-200 bg-white hover:bg-maroon-50 text-maroon-800 text-xs font-bold transition-colors"
             >
-              <Printer className="w-4 h-4" />
-              <span>Print List</span>
+              <Printer className="w-4 h-4 shrink-0" />
+              <span className="truncate">Print</span>
             </button>
           </div>
         </div>
@@ -322,7 +322,86 @@ const AdminParticipantsPage = () => {
           </div>
         ) : (
           <>
-            <div className="overflow-x-auto">
+            {/* Mobile Card List (Touch-Friendly, Zero Horizontal Scroll) */}
+            <div className="md:hidden divide-y divide-maroon-100 no-print">
+              {participants.map((p) => (
+                <div
+                  key={p._id}
+                  onClick={() => openDetails(p, false)}
+                  className="p-4 active:bg-blush-100 transition-colors space-y-2.5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-base text-maroon-950 truncate">{p.fullName}</h3>
+                      {p.fatherName && (
+                        <p className="text-xs text-maroon-600 truncate">S/D/o {p.fatherName}</p>
+                      )}
+                    </div>
+                    <span className="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-maroon-100 text-maroon-800">
+                      {p.gender}
+                      {p.age ? ` • ${p.age}y` : ''}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 text-xs text-maroon-800">
+                    <div>
+                      <span className="text-maroon-500 block text-[10px] uppercase">Mobile</span>
+                      <span className="font-semibold">{p.mobile}</span>
+                    </div>
+                    <div>
+                      <span className="text-maroon-500 block text-[10px] uppercase">City</span>
+                      <span className="font-semibold">{p.city || '—'}</span>
+                    </div>
+                    {hasCategories && p.category && (
+                      <div className="col-span-2">
+                        <span className="text-maroon-500 block text-[10px] uppercase">Category</span>
+                        <span className="font-semibold">{p.category}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div
+                    className="flex items-center justify-between pt-2 border-t border-maroon-50"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <span className="text-[11px] text-maroon-500">
+                      {new Date(p.createdAt).toLocaleDateString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric'
+                      })}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => openDetails(p, false)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blush-100 text-maroon-800 text-xs font-semibold"
+                      >
+                        <Eye className="w-3.5 h-3.5" /> View
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openDetails(p, true)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-maroon-100 text-maroon-800 text-xs font-semibold"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" /> Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(p)}
+                        aria-label="Delete participant"
+                        className="p-1.5 rounded-lg bg-rose-50 text-rose-600"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop & Print Table */}
+            <div className="hidden md:block print:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-blush-200/80 border-b border-maroon-200 text-[11px] font-bold uppercase tracking-wider text-maroon-800">

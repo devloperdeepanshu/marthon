@@ -83,7 +83,7 @@ export const FemaleRunnerSilhouette = ({ className = '' }) => (
 );
 
 export const BrushBanner = ({ children, className = '' }) => (
-  <div className={`relative inline-flex items-center justify-center px-8 py-2.5 ${className}`}>
+  <div className={`relative inline-flex items-center justify-center px-5 sm:px-8 py-2 sm:py-2.5 max-w-[92vw] ${className}`}>
     <svg
       viewBox="0 0 360 58"
       preserveAspectRatio="none"
@@ -95,7 +95,7 @@ export const BrushBanner = ({ children, className = '' }) => (
         fill="currentColor"
       />
     </svg>
-    <span className="relative z-10 font-display font-bold tracking-wider uppercase text-white text-lg sm:text-xl">
+    <span className="relative z-10 font-display font-bold tracking-wider uppercase text-white text-sm sm:text-xl whitespace-nowrap">
       {children}
     </span>
   </div>

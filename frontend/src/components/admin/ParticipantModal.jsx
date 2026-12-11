@@ -73,14 +73,15 @@ const ParticipantModal = ({ participant, initialEditMode = false, event, onClose
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-maroon-950/65 backdrop-blur-sm p-4 no-print"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-maroon-950/65 p-0 sm:p-4 no-print"
         >
           <motion.div
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.95, opacity: 0 }}
+            initial={{ y: 24, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 24, opacity: 0 }}
+            transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-maroon-200"
+            className="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-hidden flex flex-col shadow-2xl border border-maroon-200"
           >
             {/* Header */}
             <div className="px-6 py-5 bg-maroon-900 text-white flex items-center justify-between gap-4">
